@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>한문 일상 한자 + 잡설 퀴즈</title>
+<meta name="claude:search" content="한문 정기고사 대비 한자 퀴즈 페이지예요. 한자를 보고 뜻과 음을 쓰거나 고르고, 뜻과 음을 보고 한자를 골라요. 일상 한자, 雜說, 숫자·요일, 천간·지지 범위를 여러 개 골라 풀 수 있고 틀린 문제만 다시 풀 수 있어요. 밝은 색과 어두운 색 화면을 모두 지원하는 간단한 학습용 퀴즈예요.">
+<style>
+:root{--bg:#f2f5f7;--card:#fff;--ink:#1c2630;--sub:#5d6b78;--line:#d5dde3;--acc:#0f766e;--accbg:#d9f0ed;--bad:#b4401c;--badbg:#f9e3da}
+@media (prefers-color-scheme:dark){:root{--bg:#141a20;--card:#1d252d;--ink:#e8eef2;--sub:#9aa9b6;--line:#33414d;--acc:#4fd1c0;--accbg:#173a37;--bad:#ff9a73;--badbg:#42261b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.5}
+main{max-width:520px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.3rem;margin:8px 0 4px}
+p.d{color:var(--sub);margin:0 0 20px;font-size:.92rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:12px 16px}
+button:hover{border-color:var(--acc)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.menu button{display:block;width:100%;text-align:left;margin-bottom:10px}
+.menu b{display:block}.menu span{color:var(--sub);font-size:.88rem}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--sub);font-size:.88rem;margin-bottom:8px}
+.bar{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:18px}
+.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .25s}
+.big{font-family:"Noto Serif CJK KR","Noto Serif KR","Batang","Songti SC",serif;font-size:6rem;line-height:1.1;text-align:center;margin:8px 0 18px}
+.cue{text-align:center;font-size:1.5rem;font-weight:700;margin:12px 0 20px}
+.cue small{display:block;color:var(--sub);font-size:.85rem;font-weight:400}
+label{display:block;font-size:.85rem;color:var(--sub);margin:10px 0 4px}
+input[type=text]{width:100%;font:inherit;font-size:1.1rem;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input.ok{border-color:var(--acc);background:var(--accbg)}input.no{border-color:var(--bad);background:var(--badbg)}
+.row{display:flex;gap:10px;margin-top:16px}.row button{flex:1}
+.pri{background:var(--acc);color:var(--bg);border-color:var(--acc);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.opts button{font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;font-size:2rem;padding:14px 0}
+.opts button.ok{background:var(--accbg);border-color:var(--acc)}.opts button.no{background:var(--badbg);border-color:var(--bad)}
+.fb{margin-top:14px;padding:12px;border-radius:10px;font-size:.95rem}
+.fb.ok{background:var(--accbg)}.fb.no{background:var(--badbg)}
+.hide{display:none}
+.score{font-size:2.6rem;font-weight:800;text-align:center;margin:6px 0}
+.wl{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wl li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
+.wl em{font-style:normal;font-family:"Noto Serif CJK KR","Noto Serif KR","Batang",serif;font-size:1.5rem;margin-right:6px}
+.sets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.sets label{margin:0;color:var(--ink);font-size:.9rem;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer;background:var(--card)}.sets input{margin-right:4px;accent-color:var(--acc)}
+.mini{padding:5px 10px;font-size:.82rem;color:var(--sub)}
+.ropts{display:grid;gap:8px}.ropts button{text-align:left;font-size:1.05rem}.ropts button.ok{background:var(--accbg);border-color:var(--acc)}.ropts button.no{background:var(--badbg);border-color:var(--bad)}
+</style>
+</head>
+<body>
+<main>
+<h1>한문 일상 한자 + 잡설 퀴즈</h1>
+<p class="d">1학년 1차 정기고사 대비 · 한자의 뜻과 음 익히기 (147자)</p>
+
+<section id="menu" class="card menu">
+  <div class="sets" id="sets">
+  <label><input type="checkbox" id="setall" checked value="all">전체 147자</label>
+  <label><input type="checkbox" name="set" checked value="a">시험 범위 표 56자</label>
+  <label><input type="checkbox" name="set" checked value="n">포스트잇 8자</label>
+  <label><input type="checkbox" name="set" checked value="num">숫자·요일 17자</label>
+  <label><input type="checkbox" name="set" checked value="gan">천간·지지 22자</label>
+  <label><input type="checkbox" name="set" checked value="z">雜說 47자</label>
+</div>
+  <p class="d" id="selinfo" style="margin:-4px 0 14px"></p>
+  <button data-m="write"><b>한자 보고 뜻·음 쓰기</b><span>한자를 보고 뜻과 음을 직접 입력해요 (서술형처럼)</span></button>
+  <button data-m="read"><b>한자 보고 뜻·음 고르기</b><span>한자를 보고 맞는 뜻과 음을 5개 중에서 골라요</span></button>
+  <button data-m="pick"><b>뜻·음 보고 한자 고르기</b><span>뜻과 음에 맞는 한자를 5개 중에서 골라요</span></button>
+  <button data-m="both"><b>섞어서 풀기</b><span>세 유형이 랜덤으로 나와요</span></button>
+</section>
+
+<section id="quiz" class="card hide">
+  <div class="top"><button id="homeq" class="mini">← 처음으로</button><span id="cnt"></span><span id="sc"></span></div>
+  <div class="bar"><i id="pg"></i></div>
+
+  <div id="qw" class="hide">
+    <div class="big" id="hz"></div>
+    <label for="i1">뜻 (예: 큰)</label>
+    <input type="text" id="i1" autocomplete="off">
+    <label for="i2">음 (예: 대)</label>
+    <input type="text" id="i2" autocomplete="off">
+  </div>
+
+  <div id="qr" class="hide">
+    <div class="big" id="hz2"></div>
+    <div class="ropts" id="ropts"></div>
+  </div>
+
+  <div id="qp" class="hide">
+    <div class="cue" id="cue"></div>
+    <div class="opts" id="opts"></div>
+  </div>
+
+  <div id="fb" class="fb hide" aria-live="polite"></div>
+  <div class="row">
+    <button id="chk" class="pri">확인</button>
+    <button id="dk">모름</button>
+    <button id="ovr" class="hide">맞게 처리</button>
+    <button id="nxt" class="pri hide">다음</button>
+  </div>
+</section>
+
+<section id="end" class="card hide">
+  <div class="score" id="fs"></div>
+  <p id="fm" style="text-align:center;color:var(--sub);margin:0"></p>
+  <ul class="wl" id="wl"></ul>
+  <div class="row">
+    <button id="rw" class="pri hide">틀린 것만 다시</button>
+    <button id="again">다시 풀기</button>
+    <button id="home">처음으로</button>
+  </div>
+</section>
+</main>
+
+<script>
+const D=[
+["不","아니","불","a"],["無","없을","무","a"],["有","있을","유","a"],["食","먹을","식","a"],["名","이름","명","a"],["心","마음","심","a"],["吾","나","오","a"],
+["上","위","상","a"],["下","아래","하","a"],["男","사내","남","a"],["女","여자","여","a"],["前","앞","전","a"],["後","뒤","후","a"],["安","어찌","안","a"],
+["作","지을","작","a"],["正","바를","정","a"],["漁","물고기잡을","어","a"],["明","밝을","명","a"],["炎","불꽃","염","a"],["林","수풀","림","a"],["道","길","도","a"],
+["足","발","족","a"],["手","손","수","a"],["眞","참","진","a"],["常","일상","상","a"],["良","좋을","량","a"],["魚","물고기","어","a"],["通","통할","통","a"],
+["出","나올","출","a"],["入","들어갈","입","a"],["鳥","새","조","a"],["天","하늘","천","a"],["地","땅","지","a"],["馬","말","마","a"],["口","입","구","a"],
+["能","할수있을","능","a"],["欲","하고자할","욕","a"],["烏","까마귀","오","a"],["美","아름다울","미","a"],["曰","가로되","왈","a"],["海","바다","해","a"],["學","배울","학","a"],
+["力","힘","력","a"],["而","말이을","이","a"],["也","어조사","야","a"],["之","갈","지","a"],["石","돌","석","a"],["里","마을","리","a"],["田","밭","전","a"],
+["左","왼","좌","a"],["右","오른","우","a"],["目","눈","목","a"],["甘","달","감","a"],["才","재주","재","a"],["人","사람","인","a"],["羊","양","양","a"],
+["我","나","아","n"],["五","다섯","오","n"],["己","여섯번째천간/여섯째천간/몸","기","n"],["私","사사로울","사","n"],["友","벗","우","n"],["且","또","차","n"],["重","무거울","중","n"],
+["得","얻을","득","n"],["雜","섞일","잡","z"],["說","말씀","설","z"],["韓","나라","한","z"],["愈","나을","유","z"],["世","인간","세","z"],["伯","맏","백","z"],
+["樂","즐길","락/낙","z"],["然","그럴","연","z"],["千","일천","천","z"],["故","연고","고","z"],["雖","비록","수","z"],["祇","다만","지","z"],["辱","욕될","욕","z"],
+["於","어조사","어","z"],["奴","종","노","z"],["隸","종","례/예","z"],["駢","나란히할","병","z"],["死","죽을","사","z"],["槽","구유","조","z"],["櫪","마구간","력/역","z"],
+["間","사이","간","z"],["以","써","이","z"],["稱","일컬을","칭","z"],["者","놈","자","z"],["一","한","일","z"],["或","혹","혹","z"],["盡","다할","진","z"],
+["粟","조","속","z"],["知","알","지","z"],["其","그","기","z"],["是","이","시","z"],["飽","배부를","포","z"],["外","바깥","외","z"],["見","볼","견/현","z"],
+["與","더불","여","z"],["等","같을","등","z"],["可","옳을","가","z"],["求","구할","구","z"],["策","채찍","책","z"],["材","재목","재","z"],["鳴","울","명","z"],
+["意","뜻","의","z"],["執","잡을","집","z"],["臨","임할","림","z"],["嗚","탄식할","오","z"],["呼","부를","호","z"],["邪","간사할","사/야","z"],
+["二","두","이","b"],["三","석","삼","b"],["四","넉","사","b"],["六","여섯","륙/육","b"],["七","일곱","칠","b"],["八","여덟","팔","b"],["九","아홉","구","b"],["十","열","십","b"],["月","달","월","b"],["火","불","화","b"],["水","물","수","b"],["木","나무","목","b"],["金","쇠","금","b"],["土","흙","토","b"],["日","날","일","b"],["甲","첫번째천간/첫째천간/갑옷","갑","b"],["乙","두번째천간/둘째천간/새","을","b"],["丙","세번째천간/셋째천간/남녘","병","b"],["丁","네번째천간/넷째천간/장정","정","b"],["戊","다섯번째천간/다섯째천간","무","b"],["庚","일곱번째천간/일곱째천간/별","경","b"],["辛","여덟번째천간/여덟째천간/매울","신","b"],["壬","아홉번째천간/아홉째천간/북방","임","b"],["癸","열번째천간/열째천간/북방","계","b"],["子","쥐/아들","자","b"],["丑","소","축","b"],["寅","호랑이/범","인","b"],["卯","토끼","묘","b"],["辰","용/별","진","b"],["巳","뱀","사","b"],["午","말/낮","오","b"],["未","양/아닐","미","b"],["申","원숭이/납","신","b"],["酉","닭","유","b"],["戌","개","술","b"],["亥","돼지","해","b"]
+];
+let POOL=D;
+const CH={num:"一二三四五六七八九十月火水木金土日",gan:"甲乙丙丁戊己庚辛壬癸子丑寅卯辰巳午未申酉戌亥"};
+const NOTE={"邪":"간사할 사/야 — 雜說에서는 문장 끝 어조사로 쓰여 '야'로 읽어요."};
+// 헷갈리기 쉬운 한자 묶음 (보기 만들 때 우선 사용)
+const G=["戊戌","己巳","未末","甲申","丙丁","庚辛壬癸","子午","丑寅卯","辰巳","酉亥","二三","六八","七十","烏鳥魚漁","嗚烏鳥","魚漁","左右","我吾","上下","男女","足手","出入","石右","目曰且","而也之","不無有","前後","田力","人入","己已","見目","者老","辱農"];
+const $=id=>document.getElementById(id);
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const nz=s=>s.replace(/\s/g,"");
+let mode,q,i,score,wrong,cur,done,pass;
+
+let lastList=[];
+function start(list,m){lastList=list.slice();mode=m;q=sh(list).map(d=>({d,t:m==="both"?["write","pick","read"][Math.floor(Math.random()*3)]:m}));i=0;score=0;wrong=[];
+  $("menu").classList.add("hide");$("end").classList.add("hide");$("quiz").classList.remove("hide");show()}
+
+function show(){
+  cur=q[i];done=false;
+  $("cnt").textContent=(i+1)+" / "+q.length;$("sc").textContent="맞힌 개수 "+score;
+  $("pg").style.width=(i/q.length*100)+"%";
+  ["fb","ovr","nxt"].forEach(x=>$(x).classList.add("hide"));$("dk").classList.remove("hide");$("chk").classList.remove("hide");
+  const w=cur.t==="write";
+  $("qw").classList.toggle("hide",!w);$("qp").classList.toggle("hide",cur.t!=="pick");$("qr").classList.toggle("hide",cur.t!=="read");
+  $("chk").classList.toggle("hide",!w);
+  if(w){$("hz").textContent=cur.d[0];["i1","i2"].forEach(x=>{const e=$(x);e.value="";e.className="";e.disabled=false});$("i1").focus()}
+  else if(cur.t==="read"){
+    $("hz2").textContent=cur.d[0];
+    const g=G.find(x=>x.includes(cur.d[0]))||"";
+    let pool=sh([...g].map(c=>POOL.find(d=>d[0]===c)).filter(d=>d&&d!==cur.d)).concat(sh(POOL.filter(d=>d!==cur.d)));
+    const lab=d=>disp(d)+" ("+d[2]+")";
+    const o=[cur.d],seen=new Set([lab(cur.d)]);
+    for(const d of pool){if(o.length>=5)break;if(!seen.has(lab(d))){seen.add(lab(d));o.push(d)}}
+    $("ropts").innerHTML="";
+    sh(o).forEach(d=>{const b=document.createElement("button");b.textContent=lab(d);b.onclick=()=>readAns(b,d);$("ropts").appendChild(b)});
+  }
+  else{
+    $("cue").innerHTML=cur.d[1]+" <b>"+cur.d[2].split("/")[0]+"</b>"+(cur.d[2].includes("/")?"("+cur.d[2]+")":"")+"<small>이 뜻과 음에 맞는 한자는?</small>";
+    $("cue").innerHTML=disp(cur.d)+" ("+cur.d[2]+")<small>이 뜻과 음에 맞는 한자는?</small>";
+    const g=G.find(s=>s.includes(cur.d[0]))||"";
+    let pool=[...g].filter(c=>c!==cur.d[0]);
+    pool=sh(pool).concat(sh(POOL.map(x=>x[0]).filter(c=>c!==cur.d[0]&&!pool.includes(c))));
+    const o=sh([cur.d[0],...pool.slice(0,4)]);
+    $("opts").innerHTML="";
+    o.forEach(c=>{const b=document.createElement("button");b.textContent=c;b.onclick=()=>pickAns(b,c);$("opts").appendChild(b)});
+  }
+}
+
+const DISP={"己":"몸 · 여섯번째천간"};
+const disp=d=>DISP[d[0]]||d[1].split("/")[0];
+function readAns(b,d){
+  if(done)return;done=true;
+  const ok=d===cur.d;
+  [...$("ropts").children].forEach(x=>{if(x.textContent===disp(cur.d)+" ("+cur.d[2]+")")x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  finish(ok,ok?"정답! "+cur.d[0]+" = "+disp(cur.d)+" ("+cur.d[2]+")":"오답. 정답은 "+cur.d[0]+" = "+disp(cur.d)+" ("+cur.d[2]+")");
+}
+function dontKnow(){
+  if(done)return;done=true;
+  const lab=disp(cur.d)+" ("+cur.d[2]+")";
+  if(cur.t==="write"){$("i1").disabled=$("i2").disabled=true;$("i1").className=$("i2").className="no"}
+  else if(cur.t==="pick"){[...$("opts").children].forEach(x=>{if(x.textContent===cur.d[0])x.classList.add("ok")})}
+  else{[...$("ropts").children].forEach(x=>{if(x.textContent===lab)x.classList.add("ok")})}
+  finish(false,"모름. 정답은 "+cur.d[0]+" = "+lab);
+}
+function pickAns(b,c){
+  if(done)return;done=true;
+  const ok=c===cur.d[0];
+  [...$("opts").children].forEach(x=>{if(x.textContent===cur.d[0])x.classList.add("ok")});
+  if(!ok)b.classList.add("no");
+  finish(ok,ok?"정답! "+cur.d[0]+" = "+cur.d[1]+" ("+cur.d[2]+")":"오답. 정답은 "+cur.d[0]+" = "+cur.d[1]+" ("+cur.d[2]+")");
+}
+
+function checkW(){
+  if(done)return;done=true;
+  const m=cur.d[1].split("/").some(x=>nz($("i1").value)===nz(x));
+  const s=cur.d[2].split("/").some(x=>nz($("i2").value)===x);
+  $("i1").className=m?"ok":"no";$("i2").className=s?"ok":"no";
+  $("i1").disabled=$("i2").disabled=true;
+  const ok=m&&s;
+  finish(ok,ok?"정답! "+cur.d[0]+" = "+cur.d[1]+" ("+cur.d[2]+")":"오답. 정답은 "+cur.d[0]+" = "+cur.d[1]+" ("+cur.d[2]+")");
+  if(!ok)$("ovr").classList.remove("hide");
+}
+
+function finish(ok,msg){
+  $("dk").classList.add("hide");
+  cur.ok=ok;if(ok)score++;else wrong.push(cur.d);
+  $("sc").textContent="맞힌 개수 "+score;
+  const f=$("fb");f.textContent=msg+(NOTE[cur.d[0]]?"\n※ "+NOTE[cur.d[0]]:"");f.style.whiteSpace="pre-line";f.className="fb "+(ok?"ok":"no");
+  $("chk").classList.add("hide");$("nxt").classList.remove("hide");$("nxt").focus();
+}
+
+function next(){
+  i++;
+  if(i>=q.length){$("pg").style.width="100%";end();return}
+  show();
+}
+
+function end(){
+  $("quiz").classList.add("hide");$("end").classList.remove("hide");
+  $("fs").textContent=score+" / "+q.length;
+  const r=score/q.length;
+  $("fm").textContent=r===1?"전부 맞혔어요!":r>=.8?"거의 다 왔어요. 틀린 것만 다시 풀어봐요.":"한 번 더 풀면 훨씬 잘 외워져요.";
+  $("wl").innerHTML=wrong.map(d=>"<li><em>"+d[0]+"</em>"+d[1]+" ("+d[2]+")</li>").join("");
+  $("rw").classList.toggle("hide",!wrong.length);
+}
+
+const CB=()=>[...document.querySelectorAll('input[name=set]')];
+function getPool(){const v=CB().filter(c=>c.checked).map(c=>c.value);return D.filter(d=>v.some(k=>CH[k]?CH[k].includes(d[0]):d[3]===k))}
+function upd(){const n=getPool().length;$("selinfo").textContent=n?"선택한 범위: "+n+"자":"범위를 하나 이상 골라 주세요"}
+CB().forEach(c=>c.onchange=()=>{$("setall").checked=CB().every(x=>x.checked);upd()});
+$("setall").onchange=()=>{CB().forEach(c=>c.checked=$("setall").checked);upd()};
+upd();
+document.querySelectorAll("#menu button").forEach(b=>b.onclick=()=>{const pl=getPool();if(!pl.length){upd();return}pass=b.dataset.m;POOL=pl;start(POOL,pass)});
+$("chk").onclick=checkW;$("dk").onclick=dontKnow;$("nxt").onclick=next;
+$("ovr").onclick=()=>{
+  if(!cur.ok){cur.ok=true;score++;const k=wrong.findIndex(d=>d===cur.d);if(k>-1)wrong.splice(k,1)}
+  $("sc").textContent="맞힌 개수 "+score;$("ovr").classList.add("hide");
+  $("fb").textContent="맞게 처리했어요: "+cur.d[0]+" = "+cur.d[1]+" ("+cur.d[2]+")";$("fb").className="fb ok";
+};
+$("again").onclick=()=>start(lastList,pass);
+$("rw").onclick=()=>start(wrong.slice(),pass);
+$("homeq").onclick=()=>{$("quiz").classList.add("hide");$("end").classList.add("hide");$("menu").classList.remove("hide");window.scrollTo(0,0)};
+$("home").onclick=()=>{$("end").classList.add("hide");$("menu").classList.remove("hide")};
+$("i1").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("i2").focus()}});
+$("i2").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();done?next():checkW()}});
+document.addEventListener("keydown",e=>{if(e.key==="Enter"&&done&&document.activeElement.tagName!=="BUTTON")next()});
+</script>
+</body>
+</html>
